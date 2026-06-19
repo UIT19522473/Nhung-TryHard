@@ -1,0 +1,65 @@
+group 'digitalbanking-BE'
+version new Version('1.0.xxx')
+import java.text.SimpleDateFormat
+
+//task wrapper(type: Wrapper) {
+//  gradleVersion = '4.0'
+//  distributionUrl = "https://services.gradle.org/distributions/gradle-$gradleVersion-all.zip"
+//}
+
+apply plugin: 'java'
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'io.vertx:vertx-core:3.4.2'
+  implementation 'io.vertx:vertx-web:3.4.2'
+  implementation 'io.vertx:vertx-rabbitmq-client:3.4.2'
+  implementation 'io.vertx:vertx-web-client:3.4.2'
+  implementation 'io.vertx:vertx-redis-client:3.4.2'
+  implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+  implementation 'org.apache.logging.log4j:log4j-api:2.23.1'
+  implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.23.1'
+
+
+  implementation 'org.modelmapper:modelmapper:0.7.5'
+  implementation 'javax.mail:mail:1.4.7'
+  implementation 'joda-time:joda-time:2.8.2'
+
+  implementation 'com.google.inject:guice:4.0'
+  implementation 'com.google.guava:guava:33.1.0-jre'
+  implementation 'com.google.code.gson:gson:2.10.1'
+  implementation "com.google.zxing:core:3.5.1"
+  implementation 'com.google.zxing:javase:3.5.1'
+
+  testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+  implementation group: 'org.json', name: 'json', version: '20250107'
+  implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
+
+}
+
+class Version {
+  String thisVersion
+  Date buildTime
+
+
+  Version(String versionValue) {
+    buildTime = new Date()
+    thisVersion = versionValue.replace('xxx', getTimestamp())
+  }
+
+
+  String getTimestamp() {
+    def format = new SimpleDateFormat('yyyyMMddHHmmss')
+    format.setCalendar(Calendar.getInstance(TimeZone.getTimeZone('Asia/Ho_Chi_Minh')));
+    return format.format(buildTime)
+  }
+
+
+  String toString() {
+    thisVersion
+  }
+}
+

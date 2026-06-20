@@ -1,7 +1,7 @@
-package router.starter.consumer;
+package router.starter.controller;
 
 import io.vertx.ext.web.Router;
 
-public interface ILoginConsumer {
+public interface ILoginController {
   void handlerRouter(Router router);
 }

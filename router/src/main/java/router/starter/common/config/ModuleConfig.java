@@ -3,35 +3,37 @@ package router.starter.common.config;
 import router.starter.app.start.HttpServerConfig;
 
 public class ModuleConfig {
-//  private StaticResourcesConfig staticResources;
+
   private HttpServerConfig httpServer;
-//  private MqConfig rabbitmq;
+  private MqConfig mqConfig = new MqConfig();
+
   private Integer workerPoolSize;
   private Long workerMaxExecuteTime;
   private Integer idleTimeOut;
-//  private SecretKeyList secretKeyList;
+
   private Long sessionExpire;
   private String verLogin;
   private String verOtp;
   private String verTransfer;
 
-  public Integer getIdleTimeOut() {
-    return idleTimeOut;
+
+  public HttpServerConfig getHttpServer() {
+    return httpServer;
   }
 
-  public ModuleConfig setIdleTimeOut(Integer idleTimeOut) {
-    this.idleTimeOut = idleTimeOut;
+  public ModuleConfig setHttpServer(HttpServerConfig httpServer) {
+    this.httpServer = httpServer;
     return this;
   }
 
-//  public StaticResourcesConfig getStaticResources() {
-//    return staticResources;
-//  }
-//
-//  public ModuleConfig setStaticResources(StaticResourcesConfig staticResources) {
-//    this.staticResources = staticResources;
-//    return this;
-//  }
+  public MqConfig getMqConfig() {
+    return mqConfig;
+  }
+
+  public ModuleConfig setMqConfig(MqConfig mqConfig) {
+    this.mqConfig = mqConfig;
+    return this;
+  }
 
   public Integer getWorkerPoolSize() {
     return workerPoolSize;
@@ -51,56 +53,48 @@ public class ModuleConfig {
     return this;
   }
 
-  public HttpServerConfig getHttpServer() {
-    return httpServer;
+  public Integer getIdleTimeOut() {
+    return idleTimeOut;
   }
 
-  public ModuleConfig setHttpServer(HttpServerConfig httpServer) {
-    this.httpServer = httpServer;
+  public ModuleConfig setIdleTimeOut(Integer idleTimeOut) {
+    this.idleTimeOut = idleTimeOut;
     return this;
   }
 
-//  public MqConfig getRabbitmq() {
-//    return rabbitmq;
-//  }
-//
-//  public ModuleConfig setRabbitmq(MqConfig rabbitmq) {
-//    this.rabbitmq = rabbitmq;
-//    return this;
-//  }
-//
-//  public SecretKeyList getSecretKeyList() {
-//    return secretKeyList;
-//  }
-//
-//  public ModuleConfig setSecretKeyList(SecretKeyList secretKeyList) {
-//    this.secretKeyList = secretKeyList;
-//    return this;
-//  }
+  public Long getSessionExpire() {
+    return sessionExpire;
+  }
 
-  public Long getSessionExpire() { return sessionExpire; }
+  public ModuleConfig setSessionExpire(Long sessionExpire) {
+    this.sessionExpire = sessionExpire;
+    return this;
+  }
 
   public String getVerLogin() {
     return verLogin;
   }
 
-  public void setVerLogin(String verLogin) {
+  public ModuleConfig setVerLogin(String verLogin) {
     this.verLogin = verLogin;
+    return this;
   }
 
   public String getVerOtp() {
     return verOtp;
   }
 
-  public void setVerOtp(String verOtp) {
+  public ModuleConfig setVerOtp(String verOtp) {
     this.verOtp = verOtp;
+    return this;
   }
 
   public String getVerTransfer() {
     return verTransfer;
   }
 
-  public void setVerTransfer(String verTransfer) {
+  public ModuleConfig setVerTransfer(String verTransfer) {
     this.verTransfer = verTransfer;
+    return this;
   }
 }

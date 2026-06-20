@@ -25,10 +25,7 @@ public class App extends AbstractVerticle {
       Injector injector = Guice.createInjector(new RouterModule(vertx, context));
 
       IConsumer consumer = injector.getInstance(IConsumer.class);
-      consumer
-//              .usingRabbitMQ()
-              .usingRestful()
-              .start();
+      consumer.usingRestful().start();
     } catch (Exception e) {
       logger.severe("Failed to deploy MainVerticle: " + e.getMessage());
     }

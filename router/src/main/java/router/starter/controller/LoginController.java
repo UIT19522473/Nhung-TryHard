@@ -8,6 +8,11 @@ import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import router.starter.app.common.constants.Constants;
+import router.starter.app.common.response.ApiResponse;
+import router.starter.app.common.response.ErrorCode;
+import router.starter.app.common.utils.Id;
+import router.starter.consumer.Event;
 
 public class LoginController implements ILoginController {
 
@@ -24,40 +29,102 @@ public class LoginController implements ILoginController {
 
   @Override
   public void handlerRouter(Router router) {
-    router.get("/v1/hello-world").handler(this::handlerLogin);
+    router.get("/v1/ping").handler(this::handlerDirect);
+    router.get("/v1/fanout").handler(this::handlerFanout);
   }
 
-  public void handlerLogin(RoutingContext ctx) {
+  public void handlerDirect(RoutingContext ctx) {
 
-    String message = gson.toJson(new Event("hello-world", "ok"));
+    String traceId = Id.generate();
+
+    Event<Void> event = new Event<>(
+      "pong",
+      ErrorCode.SUCCESS.message(),
+      traceId,
+      null
+    );
+
+
+    String message = gson.toJson(event);
 
     rabbitClient.basicPublish(
       "",
-      "account.queue",
+      Constants.ACCOUNT_QUEUE,
       Buffer.buffer(message),
       pub -> {
 
         if (pub.succeeded()) {
+
           ctx.response()
-            .setStatusCode(200)
-            .end("message sent to rabbitmq");
+            .setStatusCode(ErrorCode.SUCCESS.code())
+            .putHeader("content-type", "application/json")
+            .end(gson.toJson(
+              ApiResponse.ok("Pong!", traceId)
+            ));
+
         } else {
-          LOGGER.error("Publish failed: {}", pub.cause().getMessage());
+
+          LOGGER.error("RabbitMQ publish failed", pub.cause());
+
           ctx.response()
-            .setStatusCode(500)
-            .end("failed to publish");
+            .setStatusCode(ErrorCode.INTERNAL_ERROR.code())
+            .end(gson.toJson(
+              ApiResponse.error(
+                ErrorCode.RABBITMQ_ERROR,
+                pub.cause().getMessage(),
+                traceId
+              )
+            ));
         }
       }
     );
   }
 
-  static class Event {
-    String event;
-    String status;
 
-    Event(String event, String status) {
-      this.event = event;
-      this.status = status;
-    }
+  public void handlerFanout(RoutingContext ctx) {
+
+    String traceId = Id.generate();
+
+    Event<Void> event = new Event<>(
+      "fanout",
+      ErrorCode.SUCCESS.message(),
+      traceId,
+      null
+    );
+
+
+    String message = gson.toJson(event);
+
+    rabbitClient.basicPublish(
+      Constants.EXAMPLE_EXCHANGE,
+      "",
+      Buffer.buffer(message),
+      pub -> {
+
+        if (pub.succeeded()) {
+
+          ctx.response()
+            .setStatusCode(ErrorCode.SUCCESS.code())
+            .putHeader("content-type", "application/json")
+            .end(gson.toJson(
+              ApiResponse.ok("Publish fanout successfully!", traceId)
+            ));
+
+        } else {
+
+          LOGGER.error("RabbitMQ publish fanout failed", pub.cause());
+
+          ctx.response()
+            .setStatusCode(ErrorCode.INTERNAL_ERROR.code())
+            .end(gson.toJson(
+              ApiResponse.error(
+                ErrorCode.RABBITMQ_ERROR,
+                pub.cause().getMessage(),
+                traceId
+              )
+            ));
+        }
+      }
+    );
   }
 }

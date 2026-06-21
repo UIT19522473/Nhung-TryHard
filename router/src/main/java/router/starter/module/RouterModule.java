@@ -14,6 +14,8 @@ import router.starter.common.config.MqConfig;
 import router.starter.common.start.Properties;
 import router.starter.consumer.ConsumerImpl;
 import router.starter.consumer.IConsumer;
+import router.starter.controller.AccountController;
+import router.starter.controller.IAccountController;
 import router.starter.controller.ILoginController;
 import router.starter.controller.LoginController;
 
@@ -63,14 +65,13 @@ public class RouterModule extends AbstractModule {
   public RabbitMQClient provideRabbitMQClient(ModuleConfig moduleConfig, Vertx vertx) {
 
     MqConfig mq = moduleConfig.getMqConfig();
+
     RabbitMQOptions options = new RabbitMQOptions()
       .setHost(mq.getHost())
       .setPort(mq.getPort())
       .setUser(mq.getUser())
       .setPassword(mq.getPass())
-      .setVirtualHost(mq.getVirtualHost())
-      .setConnectionTimeout(mq.getConnectionTimeout())
-      .setHandshakeTimeout(mq.getHandshakeTimeout());
+      .setVirtualHost(mq.getVirtualHost());
 
     RabbitMQClient client = RabbitMQClient.create(vertx, options);
 
@@ -91,6 +92,8 @@ public class RouterModule extends AbstractModule {
       LOGGER.info("configure2 start");
       bind(IConsumer.class).to(ConsumerImpl.class).in(Scopes.SINGLETON);
       bind(ILoginController.class).to(LoginController.class).in(Scopes.SINGLETON);
+      bind(IAccountController.class).to(AccountController.class).in(Scopes.SINGLETON);
+
     } catch (Exception e) {
       LOGGER.severe("Failed to configure RouterModule: " + e.getMessage());
     }

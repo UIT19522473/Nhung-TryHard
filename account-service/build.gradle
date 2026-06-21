@@ -38,6 +38,11 @@ dependencies {
     implementation 'io.vertx:vertx-health-check:4.5.1'
     implementation 'io.vertx:vertx-micrometer-metrics:4.5.1'
 
+    implementation 'io.vertx:vertx-pg-client:4.5.1'
+    implementation 'org.postgresql:postgresql:42.7.3'
+    implementation 'com.ongres.scram:client:2.1'
+    implementation 'com.ongres.scram:common:2.1'
+
     implementation 'com.google.inject:guice:4.0'
     implementation 'com.google.guava:guava:33.1.0-jre'
     implementation 'com.google.code.gson:gson:2.10.1'

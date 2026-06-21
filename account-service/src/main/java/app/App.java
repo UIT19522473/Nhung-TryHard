@@ -17,12 +17,11 @@ public class App {
             logger.info("Account-service starting...");
 
             Injector injector = Guice.createInjector(new AccountModule());
-
+            injector.getInstance(io.vertx.sqlclient.Pool.class);
             IConsumer consumer = injector.getInstance(IConsumer.class);
             consumer.start();
 
             logger.info("Account-service started successfully");
-
         } catch (Exception e) {
             logger.severe("Failed to start account-service: " + e.getMessage());
             throw new RuntimeException(e);

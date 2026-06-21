@@ -1,0 +1,90 @@
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+import java.text.SimpleDateFormat
+
+buildscript {
+    repositories {
+        jcenter()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'com.github.jengelman.gradle.plugins:shadow:4.0.3'
+    }
+}
+
+allprojects {
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.withType(Test) {
+        systemProperty "file.encoding", "UTF-8"
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'com.github.johnrengelman.shadow'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'io.vertx:vertx-core:4.5.1'
+    implementation 'io.vertx:vertx-web:4.5.1'
+    implementation 'io.vertx:vertx-rabbitmq-client:4.5.1'
+    implementation 'io.vertx:vertx-health-check:4.5.1'
+    implementation 'io.vertx:vertx-micrometer-metrics:4.5.1'
+
+    implementation 'com.google.inject:guice:4.0'
+    implementation 'com.google.guava:guava:33.1.0-jre'
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    implementation 'commons-io:commons-io:2.15.1'
+    implementation 'org.springframework:spring-web:4.3.10.RELEASE'
+    implementation 'io.micrometer:micrometer-registry-prometheus:1.12.2'
+
+    implementation 'org.apache.tika:tika-core:2.9.1'
+
+    implementation project('repository-common')
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+}
+
+shadowJar {
+    classifier = 'user-service'
+    version = version
+    manifest {
+        attributes 'Main-Class': 'app.App'
+    }
+    mergeServiceFiles {
+    }
+    archiveName = "${classifier}-${version}.${extension}"
+}
+
+class Version {
+    String thisVersion
+    Date buildTime
+
+
+    Version(String versionValue) {
+        buildTime = new Date()
+        thisVersion = versionValue.replace('xxx', getTimestamp())
+    }
+
+
+    String getTimestamp() {
+        def format = new SimpleDateFormat('yyyyMMddHHmmss')
+        format.setCalendar(Calendar.getInstance(TimeZone.getTimeZone('Asia/Ho_Chi_Minh')));
+        return format.format(buildTime)
+    }
+
+
+    String toString() {
+//        "1.0.0"
+        thisVersion
+//        "1.0.0"
+    }
+}
